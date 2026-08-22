@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B2C4F"/>
+      <stop offset="100%" stop-color="#2D4268"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="180" fill="#F18C22" opacity="0.18"/>
+  <circle cx="160" cy="520" r="140" fill="#F18C22" opacity="0.12"/>
+  <circle cx="180" cy="210" r="54" fill="#1B2C4F" stroke="#F18C22" stroke-width="4"/>
+  <g transform="translate(148 178)">
+    <g fill="#F18C22">
+      <ellipse cx="32" cy="14" rx="5.2" ry="7.5"/>
+      <ellipse cx="22" cy="17" rx="5" ry="7.2" transform="rotate(-28 22 17)"/>
+      <ellipse cx="42" cy="17" rx="5" ry="7.2" transform="rotate(28 42 17)"/>
+      <ellipse cx="15.5" cy="24" rx="4.6" ry="6.6" transform="rotate(-48 15.5 24)"/>
+      <ellipse cx="48.5" cy="24" rx="4.6" ry="6.6" transform="rotate(48 48.5 24)"/>
+    </g>
+    <path fill="#FFFFFF" d="M32 22c-2.4 0-4.3 1.9-4.3 4.3v6.2c-4.8 1.4-8.2 5.2-8.2 9.8v2.2h4.2v-2.2c0-2.8 2.5-5.2 6.2-5.9v16.1h4.2V36.4c3.7.7 6.2 3.1 6.2 5.9v2.2h4.2v-2.2c0-4.6-3.4-8.4-8.2-9.8v-6.2C36.3 23.9 34.4 22 32 22z"/>
+  </g>
+  <text x="260" y="230" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="64" font-weight="700">ConsultaR</text>
+  <text x="260" y="285" fill="#F18C22" font-family="Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="4">CACHOEIRO DE ITAPEMIRIM</text>
+  <text x="260" y="360" fill="#D7E0EF" font-family="Arial, sans-serif" font-size="28">Cuidar da sua saúde pode ser mais simples.</text>
+</svg>
