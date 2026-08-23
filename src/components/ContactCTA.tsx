@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import { FadeIn } from './FadeIn';
 
@@ -12,9 +13,9 @@ export function ContactCTA() {
             <a className="btn btn--primary" href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
               Agendar pelo WhatsApp
             </a>
-            <a className="btn btn--secondary" href="#especialidades">
+            <Link className="btn btn--secondary" to="/especialidades">
               Ver especialidades
-            </a>
+            </Link>
           </div>
         </FadeIn>
       </div>

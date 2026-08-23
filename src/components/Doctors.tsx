@@ -1,11 +1,17 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { doctors, type Doctor } from '../data';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import { FadeIn } from './FadeIn';
 
-export function Doctors() {
+type Props = {
+  variant?: 'full' | 'teaser';
+};
+
+export function Doctors({ variant = 'full' }: Props) {
   const [selected, setSelected] = useState<Doctor | null>(null);
+  const items = variant === 'teaser' ? doctors.slice(0, 3) : doctors;
 
   return (
     <section id="profissionais" className="section">
@@ -20,7 +26,7 @@ export function Doctors() {
         </FadeIn>
 
         <div className="grid grid--4">
-          {doctors.map((doctor, index) => (
+          {items.map((doctor, index) => (
             <FadeIn key={doctor.id} className="card doctor-card" delay={index * 50}>
               <div className="doctor-card__photo">
                 <img src={doctor.photo} alt={`Foto ilustrativa — ${doctor.name}`} loading="lazy" width={400} height={480} />
@@ -46,6 +52,14 @@ export function Doctors() {
             </FadeIn>
           ))}
         </div>
+
+        {variant === 'teaser' && (
+          <div className="section__cta">
+            <Link className="btn btn--secondary" to="/profissionais">
+              Ver todos os profissionais
+            </Link>
+          </div>
+        )}
       </div>
 
       {selected && <DoctorModal doctor={selected} onClose={() => setSelected(null)} />}
@@ -56,11 +70,20 @@ export function Doctors() {
 function DoctorModal({ doctor, onClose }: { doctor: Doctor; onClose: () => void }) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [closing, setClosing] = useState(false);
+
+  const requestClose = useCallback(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      onClose();
+      return;
+    }
+    setClosing(true);
+  }, [onClose]);
 
   useEffect(() => {
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') requestClose();
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
@@ -68,10 +91,16 @@ function DoctorModal({ doctor, onClose }: { doctor: Doctor; onClose: () => void 
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
-  }, [onClose]);
+  }, [requestClose]);
+
+  useEffect(() => {
+    if (!closing) return;
+    const timeout = setTimeout(onClose, 220);
+    return () => clearTimeout(timeout);
+  }, [closing, onClose]);
 
   return (
-    <div className="modal" role="presentation" onClick={onClose}>
+    <div className={`modal ${closing ? 'is-closing' : ''}`.trim()} role="presentation" onClick={requestClose}>
       <div
         className="modal__dialog"
         role="dialog"
@@ -79,7 +108,7 @@ function DoctorModal({ doctor, onClose }: { doctor: Doctor; onClose: () => void 
         aria-labelledby={titleId}
         onClick={(e) => e.stopPropagation()}
       >
-        <button ref={closeRef} type="button" className="modal__close" onClick={onClose} aria-label="Fechar">
+        <button ref={closeRef} type="button" className="modal__close" onClick={requestClose} aria-label="Fechar">
           <X size={20} />
         </button>
         <div className="modal__grid">

@@ -5,12 +5,12 @@ export type NavItem = {
 };
 
 export const navItems: NavItem[] = [
-  { id: 'inicio', label: 'Início', href: '#inicio' },
-  { id: 'especialidades', label: 'Especialidades', href: '#especialidades' },
-  { id: 'profissionais', label: 'Profissionais', href: '#profissionais' },
-  { id: 'exames', label: 'Exames', href: '#exames' },
-  { id: 'clinica', label: 'A Clínica', href: '#clinica' },
-  { id: 'contato', label: 'Contato', href: '#contato' },
+  { id: 'inicio', label: 'Início', href: '/' },
+  { id: 'especialidades', label: 'Especialidades', href: '/especialidades' },
+  { id: 'profissionais', label: 'Profissionais', href: '/profissionais' },
+  { id: 'exames', label: 'Exames', href: '/exames' },
+  { id: 'clinica', label: 'A Clínica', href: '/clinica' },
+  { id: 'contato', label: 'Contato', href: '/contato' },
 ];
 
 export const insurance = {

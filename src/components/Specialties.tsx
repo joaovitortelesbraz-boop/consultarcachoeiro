@@ -1,9 +1,16 @@
+import { Link } from 'react-router-dom';
 import { specialties } from '../data';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import { FadeIn } from './FadeIn';
 import { Icon } from './Icon';
 
-export function Specialties() {
+type Props = {
+  variant?: 'full' | 'teaser';
+};
+
+export function Specialties({ variant = 'full' }: Props) {
+  const items = variant === 'teaser' ? specialties.slice(0, 4) : specialties;
+
   return (
     <section id="especialidades" className="section section--alt">
       <div className="container">
@@ -17,7 +24,7 @@ export function Specialties() {
         </FadeIn>
 
         <div className="grid grid--4">
-          {specialties.map((item, index) => (
+          {items.map((item, index) => (
             <FadeIn key={item.id} className="card specialty-card" delay={index * 40}>
               <span className="specialty-card__icon">
                 <Icon name={item.icon} />
@@ -30,26 +37,19 @@ export function Specialties() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Saiba mais →
+                Saiba mais <span className="btn__arrow">→</span>
               </a>
             </FadeIn>
           ))}
         </div>
 
-        <div className="section__cta">
-          <a
-            className="btn btn--secondary"
-            href={getWhatsAppUrl({
-              type: 'custom',
-              message:
-                'Olá! Vim pelo site da ConsultaR e gostaria de conhecer todas as especialidades disponíveis.',
-            })}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ver todas as especialidades
-          </a>
-        </div>
+        {variant === 'teaser' && (
+          <div className="section__cta">
+            <Link className="btn btn--secondary" to="/especialidades">
+              Ver todas as especialidades
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

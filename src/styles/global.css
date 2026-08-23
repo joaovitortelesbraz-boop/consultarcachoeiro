@@ -19,7 +19,12 @@
   --header-h: 76px;
   --container: 1120px;
   --font: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --transition: 0.25s ease;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --transition-fast: 0.15s var(--ease-standard);
+  --transition-base: 0.22s var(--ease-standard);
+  --transition-slow: 0.35s var(--ease-standard);
+  --transition: var(--transition-base);
 }
 
 *,
@@ -131,12 +136,27 @@ p {
   border-radius: 999px;
   font-weight: 650;
   font-size: 0.95rem;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    transform var(--transition),
-    background var(--transition),
-    color var(--transition),
-    box-shadow var(--transition),
-    border-color var(--transition);
+    transform var(--transition-fast),
+    background var(--transition-base),
+    color var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn__arrow {
+  display: inline-block;
+  transition: transform var(--transition-fast);
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(3px);
 }
 
 .btn:focus-visible,
@@ -195,16 +215,24 @@ p {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    transform var(--transition),
-    box-shadow var(--transition),
-    border-color var(--transition);
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
 }
 
 .card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow);
-  border-color: #d5deea;
+  border-color: rgba(27, 44, 79, 0.16);
+}
+
+.card:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: var(--shadow-sm);
+  transition-duration: var(--transition-fast);
 }
 
 .fade-in {

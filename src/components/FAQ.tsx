@@ -29,8 +29,10 @@ export function FAQ() {
                     <ChevronDown size={18} aria-hidden="true" />
                   </button>
                 </h3>
-                <div className="faq__answer" hidden={!isOpen}>
-                  <p>{item.answer}</p>
+                <div className="faq__panel">
+                  <div className="faq__answer" aria-hidden={!isOpen}>
+                    <p>{item.answer}</p>
+                  </div>
                 </div>
               </FadeIn>
             );

@@ -1,13 +1,9 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { clinic, navItems } from '../data';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import { Logo } from './Logo';
 
 export function Footer() {
-  const location = useLocation();
-  const isHome = location.pathname === '/';
-  const resolveHref = (href: string) => (isHome ? href : `/${href}`);
-
   return (
     <footer className="footer">
       <div className="container footer__grid">
@@ -21,7 +17,7 @@ export function Footer() {
           <ul>
             {navItems.map((item) => (
               <li key={item.id}>
-                <a href={resolveHref(item.href)}>{item.label}</a>
+                <Link to={item.href}>{item.label}</Link>
               </li>
             ))}
           </ul>

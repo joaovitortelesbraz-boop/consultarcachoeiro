@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { clinic, heroTrust } from '../data';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import { Icon } from './Icon';
@@ -16,9 +17,9 @@ export function Hero() {
             <a className="btn btn--primary" href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
               Agendar consulta
             </a>
-            <a className="btn btn--secondary" href="#especialidades">
+            <Link className="btn btn--secondary" to="/especialidades">
               Conhecer especialidades
-            </a>
+            </Link>
           </div>
           <ul className="hero__trust">
             {heroTrust.map((item) => (

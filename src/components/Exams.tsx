@@ -1,9 +1,16 @@
+import { Link } from 'react-router-dom';
 import { exams, examsDisclaimer } from '../data';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 import { FadeIn } from './FadeIn';
 import { Icon } from './Icon';
 
-export function Exams() {
+type Props = {
+  variant?: 'full' | 'teaser';
+};
+
+export function Exams({ variant = 'full' }: Props) {
+  const items = variant === 'teaser' ? exams.slice(0, 2) : exams;
+
   return (
     <section id="exames" className="section section--alt">
       <div className="container">
@@ -14,7 +21,7 @@ export function Exams() {
         </FadeIn>
 
         <div className="grid grid--2">
-          {exams.map((exam, index) => (
+          {items.map((exam, index) => (
             <FadeIn key={exam.id} className="card exam-card" delay={index * 40}>
               <span className="exam-card__icon">
                 <Icon name={exam.icon} />
@@ -28,12 +35,20 @@ export function Exams() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Solicitar informações →
+                  Solicitar informações <span className="btn__arrow">→</span>
                 </a>
               </div>
             </FadeIn>
           ))}
         </div>
+
+        {variant === 'teaser' && (
+          <div className="section__cta">
+            <Link className="btn btn--secondary" to="/exames">
+              Ver todos os exames
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
